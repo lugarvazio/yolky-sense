@@ -199,4 +199,67 @@
       cs.forEach(function (c, i) { runCount(c, i * 140, 1100); });
     };
   });
+
+  // ---------- 6. how: рост стека алгоритмов слева направо ----------
+  (function () {
+    var mesh = document.querySelector('.algo-mesh');
+    if (!mesh) return;
+    var clip = mesh.querySelector('.algo-clip');
+    var nodes = $('.algo-node', mesh);
+    var paths = $('.algo-paths path', mesh);
+    var host = mesh.closest('.algo') || mesh;
+    if (!clip) return;
+
+    var W = 960;
+    var pathLens = paths.map(function (p) {
+      var len = 0;
+      try { len = p.getTotalLength(); } catch (e) { len = 400; }
+      p.style.strokeDasharray = String(len);
+      p.style.strokeDashoffset = String(len);
+      return { el: p, len: len };
+    });
+
+    mesh.classList.add('is-animating');
+    clip.setAttribute('width', '0');
+    var cur = -1;
+    function setProgress(p) {
+      p = clamp(p, 0, 1);
+      if (Math.abs(p - cur) < 0.002) return;
+      cur = p;
+      clip.setAttribute('width', String(W * p));
+      var x = W * p;
+      nodes.forEach(function (n) {
+        var nx = parseFloat(n.getAttribute('data-x') || '0');
+        n.classList.toggle('on', x >= nx - 6);
+      });
+      pathLens.forEach(function (o) {
+        // draw slightly ahead of the clip edge for a soft tip
+        var drawn = clamp((x + 24) / W, 0, 1);
+        o.el.style.strokeDashoffset = String(o.len * (1 - drawn));
+      });
+    }
+
+    function progressFromScroll() {
+      var r = host.getBoundingClientRect();
+      var vh = window.innerHeight || 800;
+      // рост пока блок проходит верхнюю половину экрана
+      var start = vh * 0.92;
+      var end = vh * 0.28;
+      return clamp((start - r.top) / (start - end), 0, 1);
+    }
+
+    var ticking = false;
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () {
+        ticking = false;
+        setProgress(progressFromScroll());
+      });
+    }
+    setProgress(progressFromScroll());
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+  })();
+
 })();
