@@ -204,62 +204,62 @@
   (function () {
     var mesh = document.querySelector('.algo-mesh');
     if (!mesh) return;
-    var clip = mesh.querySelector('.algo-clip');
+    var reveal = mesh.querySelector('.algo-reveal');
+    var svg = mesh.querySelector('svg');
     var nodes = $('.algo-node', mesh);
     var paths = $('.algo-paths path', mesh);
-    var host = mesh.closest('.algo') || mesh;
-    if (!clip) return;
+    if (!reveal || !svg) return;
 
-    var W = 960;
+    function syncWidth() {
+      var w = mesh.clientWidth || mesh.getBoundingClientRect().width || 0;
+      if (w > 0) mesh.style.setProperty('--algo-w', w + 'px');
+    }
+    syncWidth();
+
     var pathLens = paths.map(function (p) {
       var len = 0;
-      try { len = p.getTotalLength(); } catch (e) { len = 400; }
+      try { len = p.getTotalLength(); } catch (e) { len = 420; }
       p.style.strokeDasharray = String(len);
       p.style.strokeDashoffset = String(len);
       return { el: p, len: len };
     });
 
-    mesh.classList.add('is-animating');
-    clip.setAttribute('width', '0');
+    var W = 960;
     var cur = -1;
     function setProgress(p) {
       p = clamp(p, 0, 1);
-      if (Math.abs(p - cur) < 0.002) return;
+      if (Math.abs(p - cur) < 0.001) return;
       cur = p;
-      clip.setAttribute('width', String(W * p));
+      reveal.style.width = (p * 100).toFixed(2) + '%';
       var x = W * p;
       nodes.forEach(function (n) {
         var nx = parseFloat(n.getAttribute('data-x') || '0');
-        n.classList.toggle('on', x >= nx - 6);
+        n.classList.toggle('on', x >= nx - 4);
       });
       pathLens.forEach(function (o) {
-        // draw slightly ahead of the clip edge for a soft tip
-        var drawn = clamp((x + 24) / W, 0, 1);
+        var drawn = clamp((x + 30) / W, 0, 1);
         o.el.style.strokeDashoffset = String(o.len * (1 - drawn));
       });
     }
 
-    function progressFromScroll() {
-      var r = host.getBoundingClientRect();
-      var vh = window.innerHeight || 800;
-      // рост пока блок проходит верхнюю половину экрана
-      var start = vh * 0.92;
-      var end = vh * 0.28;
-      return clamp((start - r.top) / (start - end), 0, 1);
-    }
+    // стартуем пустыми и один раз проигрываем рост, когда сетка попадает в экран
+    mesh.classList.add('is-ready');
+    setProgress(0);
 
-    var ticking = false;
-    function onScroll() {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(function () {
-        ticking = false;
-        setProgress(progressFromScroll());
-      });
-    }
-    setProgress(progressFromScroll());
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
+    once(mesh, 0.4, function () {
+      syncWidth();
+      tween(1700, 80, function (p) { setProgress(p); });
+    });
+
+    window.addEventListener('resize', function () {
+      syncWidth();
+      if (cur >= 0) {
+        var keep = cur;
+        cur = -1;
+        setProgress(keep);
+      }
+    });
   })();
+
 
 })();
