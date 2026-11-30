@@ -185,6 +185,44 @@
   .how-card > *{min-width:0;}
   .how-stat .now{font-size:clamp(40px,11vw,58px); font-weight:800; color:var(--signal); letter-spacing:-1.5px; line-height:1;}
 
+  /* ---- how: algorithm stack ---- */
+  .algo{margin:0 0 28px; border:1px solid var(--line); border-radius:var(--radius); background:
+    radial-gradient(520px circle at 92% -10%, rgba(30,92,62,.10), transparent 55%),
+    linear-gradient(180deg, var(--surface) 0%, var(--surface-2) 100%);
+    box-shadow:0 1px 2px rgba(20,25,15,.03), 0 18px 36px -22px rgba(20,25,15,.14); overflow:hidden;}
+  .algo-top{display:grid; grid-template-columns:auto 1fr; gap:28px 36px; align-items:center; padding:34px 36px 8px;}
+  .algo-big{font-family:Unbounded,sans-serif; font-weight:800; font-size:clamp(64px,12vw,96px); line-height:.9; letter-spacing:-3px; color:var(--signal); font-variant-numeric:tabular-nums;}
+  .algo-big small{display:block; margin-top:10px; font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:700; letter-spacing:.7px; text-transform:uppercase; color:var(--muted); letter-spacing:.8px;}
+  .algo-top h3{font-family:Unbounded,sans-serif; font-size:clamp(22px,3.2vw,28px); font-weight:700; letter-spacing:-.5px; line-height:1.2; margin:0 0 12px; color:var(--ink);}
+  .algo-top p{margin:0; font-size:15.5px; line-height:1.65; color:var(--muted); max-width:56ch;}
+  .algo-chips{display:flex; flex-wrap:wrap; gap:8px; padding:18px 36px 6px;}
+  .algo-chip{display:inline-flex; align-items:center; gap:7px; padding:7px 12px; border-radius:999px; border:1px solid var(--line); background:var(--surface); font-family:'JetBrains Mono',monospace; font-size:11.5px; font-weight:700; letter-spacing:.3px; color:var(--muted);}
+  .algo-chip i{width:7px; height:7px; border-radius:50%; background:var(--signal); box-shadow:0 0 0 3px var(--signal-soft);}
+  .algo-mesh{position:relative; height:84px; margin:10px 36px 6px; border-radius:14px; background:rgba(20,25,15,.03); border:1px dashed rgba(30,92,62,.22); overflow:hidden;}
+  .algo-mesh svg{display:block; width:100%; height:100%;}
+  .algo-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0; margin:18px 0 0; border-top:1px solid var(--line);}
+  .algo-col{padding:26px 28px 28px; border-right:1px solid var(--line);}
+  .algo-col:last-child{border-right:0;}
+  .algo-col .n{font-family:'JetBrains Mono',monospace; font-size:11.5px; font-weight:700; letter-spacing:.7px; text-transform:uppercase; color:var(--signal); margin-bottom:10px;}
+  .algo-col h4{font-family:Unbounded,sans-serif; font-size:17px; font-weight:700; letter-spacing:-.2px; margin:0 0 8px; line-height:1.3; color:var(--ink);}
+  .algo-col p{margin:0; font-size:14px; line-height:1.6; color:var(--muted);}
+  .algo-foot{margin:0; padding:18px 28px 22px; border-top:1px solid var(--line); font-size:13.5px; line-height:1.55; color:var(--muted); background:rgba(30,92,62,.04);}
+  .algo-foot b{color:var(--ink); font-weight:700;}
+  .algo-metrics{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1px; background:var(--line); margin:20px 36px 0; border:1px solid var(--line); border-radius:14px; overflow:hidden;}
+  .algo-metric{background:var(--surface); padding:16px 18px;}
+  .algo-metric b{display:block; font-family:Unbounded,sans-serif; font-size:28px; font-weight:800; letter-spacing:-.8px; color:var(--ink); line-height:1;}
+  .algo-metric span{display:block; margin-top:6px; font-size:12.5px; line-height:1.4; color:var(--muted);}
+  @media (max-width:960px){
+    .algo-top{grid-template-columns:minmax(0,1fr); gap:10px 0; padding:28px 24px 4px;}
+    .algo-chips,.algo-mesh{margin-left:24px; margin-right:24px; padding-left:0; padding-right:0;}
+    .algo-chips{padding-left:0; padding-right:0;}
+    .algo-metrics{margin-left:24px; margin-right:24px; grid-template-columns:minmax(0,1fr);}
+    .algo-grid{grid-template-columns:minmax(0,1fr);}
+    .algo-col{border-right:0; border-bottom:1px solid var(--line); padding:22px 24px;}
+    .algo-col:last-child{border-bottom:0;}
+    .algo-foot{padding:16px 24px 20px;}
+  }
+
   /* ---- statistics / months ---- */
 
   .m-cmp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:28px 0 8px;}
@@ -865,6 +903,50 @@
     <div class="kicker"><span class="bar"></span><div class="eyebrow">Как это устроено</div></div>
     <h2 class="h reveal">Не больше данных — меньше шума</h2>
     <p class="lead" style="margin-bottom:44px;">Каждая часть системы существует, чтобы вычесть шум, а не добавить его.</p>
+
+    <div class="algo reveal">
+      <div class="algo-top">
+        <div class="algo-big">50+<small>алгоритмов в стеке</small></div>
+        <div>
+          <h3>Не идея — живой стек</h3>
+          <p>Yolky Sense — это не набросок на салфетке. Это 50+ алгоритмов, которые поднимают качество детекций, обучаемость и тихое фильтрование. Каждый родился из реального факапа распознавания — и ни один не работает в одиночку.</p>
+        </div>
+      </div>
+      <div class="algo-chips"><span class="algo-chip"><i></i>Качество детекций</span><span class="algo-chip"><i></i>Обучаемость</span><span class="algo-chip"><i></i>Тихий фильтр</span><span class="algo-chip"><i></i>Между камерами</span><span class="algo-chip"><i></i>Память места</span><span class="algo-chip"><i></i>Ночь и сумерки</span></div>
+      <div class="algo-mesh" aria-hidden="true">
+      <svg viewBox="0 0 960 84" preserveAspectRatio="none">
+        <g fill="none" stroke="rgba(30,92,62,.28)" stroke-width="1.4">
+          <path d="M48 58 C120 18, 200 70, 280 36"/>
+          <path d="M280 36 C360 8, 420 72, 520 40"/>
+          <path d="M520 40 C600 12, 680 68, 760 30"/>
+          <path d="M200 62 C300 50, 400 22, 520 40"/>
+          <path d="M280 36 C400 55, 560 18, 680 52"/>
+          <path d="M760 30 C820 48, 880 20, 920 44"/>
+        </g>
+        <g font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#1E5C3E">
+          <circle cx="48" cy="58" r="7" fill="#E7F2EB" stroke="#1E5C3E" stroke-width="1.5"/><text x="48" y="76" text-anchor="middle" fill="#919988">01</text>
+          <circle cx="200" cy="62" r="6" fill="#fff" stroke="rgba(30,92,62,.45)" stroke-width="1.3"/><text x="200" y="78" text-anchor="middle" fill="#919988">07</text>
+          <circle cx="280" cy="36" r="8" fill="#1E5C3E"/><text x="280" y="39.5" text-anchor="middle" fill="#fff" font-size="9">12</text>
+          <circle cx="400" cy="22" r="5.5" fill="#fff" stroke="rgba(30,92,62,.4)" stroke-width="1.2"/>
+          <circle cx="520" cy="40" r="9" fill="#E7F2EB" stroke="#1E5C3E" stroke-width="1.6"/><text x="520" y="43.5" text-anchor="middle" fill="#1E5C3E" font-size="9">31</text>
+          <circle cx="680" cy="52" r="6.5" fill="#fff" stroke="rgba(30,92,62,.45)" stroke-width="1.3"/><text x="680" y="72" text-anchor="middle" fill="#919988">44</text>
+          <circle cx="760" cy="30" r="8" fill="#1E5C3E"/><text x="760" y="33.5" text-anchor="middle" fill="#fff" font-size="9">50</text>
+          <circle cx="920" cy="44" r="5" fill="#8fd6ac"/>
+        </g>
+      </svg>
+    </div>
+      <div class="algo-metrics">
+        <div class="algo-metric"><b>50+</b><span>алгоритмов работают вместе</span></div>
+        <div class="algo-metric"><b>3</b><span>месяца живого обучения уже сейчас</span></div>
+        <div class="algo-metric"><b>↑</b><span>впереди больше данных и новых алгоритмов</span></div>
+      </div>
+      <div class="algo-grid">
+        <div class="algo-col"><div class="n">01 · Откуда</div><h4>Рождаются из провалов</h4><p>Тень, сосед, ночной призрак — каждый алгоритм начинается с дыры, которую уже показал дом. Мы не придумываем абстракции: закрываем реальные факапы распознавания.</p></div>
+        <div class="algo-col"><div class="n">02 · Стек</div><h4>Усиливают друг друга</h4><p>Поодиночке каждый кусок — заплатка. Вместе они гоняют одно событие через много рук: увидеть, сопоставить, запомнить, промолчать. Система крепнет целиком, а не как куча трюков.</p></div>
+        <div class="algo-col"><div class="n">03 · Ров</div><h4>Идею скопировать можно. Это — нет.</h4><p>«Умные камеры» может собрать кто угодно. Трудно повторить стек, выкованный живыми ошибками, и данные, на которых система учится — уже три месяца, и с каждым месяцем их больше.</p></div>
+      </div>
+      <p class="algo-foot">Сами алгоритмы остаются нашими. Вам видно следствие: меньше шума, точнее распознавание, система, которая продолжает учиться.</p>
+    </div>
 
     <div class="card reveal grid-2 how-card" style="margin-bottom:22px; align-items:center; padding:38px; gap:38px;">
       <div>
